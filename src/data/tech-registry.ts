@@ -165,6 +165,14 @@ const TECH_REGISTRY = {
   'LangChain': { color: '#1C3C3C' },
   'Pandas': { color: '#150458' },
   'NumPy': { color: '#013243' },
+  'Agentic AI': { color: '#7C3AED' },
+  'Machine Learning': { color: '#DB2777' },
+  'Observability': { color: '#0E7490' },
+
+  // ===== Product & UX =====
+  'UX Design': { color: '#B8934B' },
+  'Scrum': { color: '#21364F' },
+  'Ansible': { color: '#EE0000' },
 
   // ===== CMS & Others =====
   'WordPress': { color: '#21759B' },

@@ -6,7 +6,10 @@ interface SkillCategoryProps {
 export function SkillCategory({ title, children }: SkillCategoryProps) {
   return (
     <div>
-      <p className="text-xs font-medium text-resume-text mb-1.5">{title}</p>
+      <p className="text-xs font-semibold text-resume-sidebar-text mb-2">
+        <span className="text-resume-accent mr-1">//</span>
+        {title}
+      </p>
       {children}
     </div>
   )

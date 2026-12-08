@@ -1,11 +1,11 @@
 {
   "name": "interactive-resume-template",
   "version": "1.0.0",
-  "description": "An open-source interactive resume template. Clone it, fill in your info, deploy it.",
-  "homepage": "https://clementbouly.github.io/interactive-resume-template/",
+  "description": "Interactive online resume of Fabien Gautreault, built on clementbouly/interactive-resume-template.",
+  "homepage": "https://fgautreault.github.io/interactive-resume-template/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/clementbouly/interactive-resume-template.git"
+    "url": "https://github.com/FGAUTREAULT/interactive-resume-template.git"
   },
   "keywords": [
     "resume",

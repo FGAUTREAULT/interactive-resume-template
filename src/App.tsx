@@ -39,6 +39,9 @@ function ThemeVarsInjector({ children }: { children: React.ReactNode }) {
           --resume-primary-light: ${colors.primaryLight};
           --resume-sidebar-from: ${colors.sidebarLight};
           --resume-sidebar-to: ${colors.sidebarLightEnd};
+          --resume-sidebar-text: ${colors.sidebarText ?? colors.text};
+          --resume-sidebar-text-secondary: ${colors.sidebarTextSecondary ?? colors.textSecondary};
+          --resume-accent: ${colors.accent ?? colors.primaryLight};
         }
         .dark {
           --resume-bg: ${colors.bgDark};
@@ -49,6 +52,9 @@ function ThemeVarsInjector({ children }: { children: React.ReactNode }) {
           --resume-primary-light: ${colors.primaryLightDark};
           --resume-sidebar-from: ${colors.sidebarDark};
           --resume-sidebar-to: ${colors.sidebarDarkEnd};
+          --resume-sidebar-text: ${colors.sidebarTextDark ?? colors.textDark};
+          --resume-sidebar-text-secondary: ${colors.sidebarTextSecondaryDark ?? colors.textSecondaryDark};
+          --resume-accent: ${colors.accentDark ?? colors.primaryLightDark};
         }
       `}</style>
       {children}

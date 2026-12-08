@@ -215,7 +215,7 @@ function buildNoscriptHtml(
         lines.push(`${indent}      <p style="margin: 0; color: #555;">${escapeHtml(resolve(edu.specialty))}</p>`)
       }
       const eduMeta = [resolve(edu.school)]
-      if (edu.period) eduMeta.push(edu.period)
+      if (edu.period) eduMeta.push(typeof edu.period === 'string' ? edu.period : resolve(edu.period))
       lines.push(`${indent}      <p style="margin: 0; color: #777; font-size: 0.9rem;">${escapeHtml(eduMeta.join(' · '))}</p>`)
       lines.push(`${indent}    </div>`)
     }

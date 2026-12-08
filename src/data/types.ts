@@ -71,7 +71,7 @@ export interface Education {
   school: LocalizedString
   degree: LocalizedString
   specialty?: LocalizedString
-  period?: string
+  period?: string | LocalizedString
   logo?: string
 }
 
@@ -101,9 +101,24 @@ export interface ThemeColors {
   sidebarLightEnd: string
   sidebarDark: string
   sidebarDarkEnd: string
+  /** Optional: text colors inside the sidebar (useful for dark/colored sidebars). Defaults to text/textSecondary. */
+  sidebarText?: string
+  sidebarTextSecondary?: string
+  sidebarTextDark?: string
+  sidebarTextSecondaryDark?: string
+  /** Optional: accent color for decorative details. Defaults to primaryLight. */
+  accent?: string
+  accentDark?: string
 }
 
-export type PresetName = 'minimal' | 'warm' | 'ocean' | 'forest' | 'slate' | 'lilac'
+export type PresetName = 'minimal' | 'warm' | 'ocean' | 'forest' | 'slate' | 'lilac' | 'navy'
+
+// ===== CERTIFICATIONS =====
+
+export interface CertificationGroup {
+  title: LocalizedString
+  items: LocalizedString[]
+}
 
 // ===== LABELS =====
 
@@ -115,6 +130,10 @@ export interface ResumeLabels {
     education: LocalizedString
     projects?: LocalizedString
     hobbies?: LocalizedString
+    summary?: LocalizedString
+    certifications?: LocalizedString
+    languages?: LocalizedString
+    mantra?: LocalizedString
   }
   experience: {
     mainTasks: LocalizedString
@@ -140,6 +159,12 @@ export interface ResumeConfig {
     title: LocalizedString
     subtitle?: LocalizedString
     location?: string
+    /** Short motto shown under the title */
+    mantra?: LocalizedString
+    /** Professional summary paragraph shown at the top of the main column */
+    summary?: LocalizedString
+    /** Key figures shown as highlight chips under the summary */
+    highlights?: { value: string; label: LocalizedString }[]
   }
   seo: {
     title: string
@@ -156,6 +181,7 @@ export interface ResumeConfig {
   education: Education[]
   projects?: Project[]
   hobbies?: Hobby[]
+  certifications?: CertificationGroup[]
   pdf?: {
     label?: LocalizedString
     /** Single path for all languages, or one path per language (hides button if no PDF for current language) */

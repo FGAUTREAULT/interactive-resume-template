@@ -17,6 +17,17 @@ interface ExperienceDetailsContentProps {
   variant: 'inline' | 'modal'
 }
 
+/** Renders "Heading: rest of the sentence" with the heading in bold. */
+function TaskText({ text }: { text: string }) {
+  const match = text.match(/^([^:]{2,48})\s?:\s(.+)$/s)
+  if (!match) return <span>{text}</span>
+  return (
+    <span>
+      <strong className="font-semibold text-resume-text">{match[1]}:</strong> {match[2]}
+    </span>
+  )
+}
+
 export function ExperienceDetailsContent({
   context,
   tasks,
@@ -53,11 +64,11 @@ export function ExperienceDetailsContent({
       {tasks && tasks.length > 0 && (
         <div>
           <p className="text-xs font-semibold text-resume-text mb-2">{labels.mainTasks}</p>
-          <ul className="text-xs text-resume-text-secondary space-y-1">
+          <ul className="text-[0.8rem] leading-relaxed text-resume-text-secondary space-y-1.5">
             {(variant === 'inline' ? tasks.slice(0, MAX_INLINE_TASKS) : tasks).map((task, i) => (
               <li key={i} className="flex items-start gap-2">
-                <span className="text-resume-primary">&#8226;</span>
-                <span>{task}</span>
+                <span className="text-resume-accent">&#8226;</span>
+                <TaskText text={task} />
               </li>
             ))}
             {variant === 'inline' && tasks.length > MAX_INLINE_TASKS && (
@@ -72,7 +83,7 @@ export function ExperienceDetailsContent({
       {training && training.length > 0 && labels.training && (
         <div>
           <p className="text-xs font-semibold text-resume-text mb-2">{labels.training}</p>
-          <ul className="text-xs text-resume-text-secondary space-y-1">
+          <ul className="text-[0.8rem] leading-relaxed text-resume-text-secondary space-y-1.5">
             {training.map((item, i) => (
               <li key={i} className="flex items-start gap-2">
                 <span className="text-resume-primary">&#8226;</span>

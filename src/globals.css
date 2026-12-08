@@ -9,6 +9,11 @@
   --color-resume-primary-light: var(--resume-primary-light);
   --color-resume-sidebar-from: var(--resume-sidebar-from);
   --color-resume-sidebar-to: var(--resume-sidebar-to);
+  --color-resume-sidebar-text: var(--resume-sidebar-text);
+  --color-resume-sidebar-text-secondary: var(--resume-sidebar-text-secondary);
+  --color-resume-accent: var(--resume-accent);
+  --font-display: 'Montserrat', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 @variant dark (&:where(.dark, .dark *));
@@ -22,6 +27,9 @@
   --resume-primary-light: #737373;
   --resume-sidebar-from: #f4f4f4;
   --resume-sidebar-to: #ebebeb;
+  --resume-sidebar-text: #1c1c1c;
+  --resume-sidebar-text-secondary: #6b6b6b;
+  --resume-accent: #737373;
 }
 
 .dark {
@@ -33,12 +41,18 @@
   --resume-primary-light: #a3a3a3;
   --resume-sidebar-from: #0f0f0f;
   --resume-sidebar-to: #0a0a0a;
+  --resume-sidebar-text: #f0f0f0;
+  --resume-sidebar-text-secondary: #a0a0a0;
+  --resume-accent: #a3a3a3;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--resume-bg);
+  background-image: radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--resume-accent) 10%, transparent) 0, transparent 40%),
+    radial-gradient(circle at 85% 100%, color-mix(in srgb, var(--resume-primary) 8%, transparent) 0, transparent 45%);
+  background-attachment: fixed;
   color: var(--resume-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -47,4 +61,13 @@ body {
 
 * {
   box-sizing: border-box;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
 }
