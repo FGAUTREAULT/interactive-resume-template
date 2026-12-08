@@ -10,14 +10,11 @@ import { SkillCategory } from './SkillCategory'
 
 const PHOTO_ANIMATION_DURATION = 0.8
 
-function SidebarPhoto({ photo, name, emoji }: { photo?: string; name: string; emoji?: string }) {
-  const [isSpinning, setIsSpinning] = useState(false)
+function SidebarPhoto({ photo, name, emoji, backImage }: { photo?: string; name: string; emoji?: string; backImage?: string }) {
+  const [isFlipped, setIsFlipped] = useState(false)
   const [hasError, setHasError] = useState(false)
 
-  const handleFlip = () => {
-    if (isSpinning) return
-    setIsSpinning(true)
-  }
+  const handleFlip = () => setIsFlipped((f) => !f)
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -39,12 +36,12 @@ function SidebarPhoto({ photo, name, emoji }: { photo?: string; name: string; em
   }
 
   return (
-    <div className="flex justify-center mb-8" style={{ perspective: '400px' }}>
+    <div className="flex justify-center mb-8" style={{ perspective: '600px' }}>
       <motion.div
         onClick={handleFlip}
         onKeyDown={handleKeyDown}
-        onAnimationComplete={() => setIsSpinning(false)}
-        animate={{ rotateY: isSpinning ? 360 : 0 }}
+        animate={{ rotateY: isFlipped ? 180 : 0 }}
+        aria-pressed={isFlipped}
         transition={{ duration: PHOTO_ANIMATION_DURATION, ease: 'easeInOut' }}
         className="relative w-36 h-36 cursor-pointer"
         style={{ transformStyle: 'preserve-3d' }}
@@ -61,10 +58,14 @@ function SidebarPhoto({ photo, name, emoji }: { photo?: string; name: string; em
           />
         </div>
         <div
-          className={`absolute inset-0 ${ring} bg-resume-accent flex items-center justify-center`}
+          className={`absolute inset-0 overflow-hidden ${ring} bg-resume-accent flex items-center justify-center`}
           style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
         >
-          <span className="text-5xl">{emoji || '👨‍💻'}</span>
+          {backImage ? (
+            <img src={backImage} alt="" className="object-cover w-full h-full" />
+          ) : (
+            <span className="text-5xl">{emoji || '👨‍💻'}</span>
+          )}
         </div>
       </motion.div>
     </div>
@@ -93,6 +94,7 @@ export function Sidebar() {
         photo={(personal.photo || detectedAssets.photo) ? assetUrl(personal.photo || detectedAssets.photo!) : undefined}
         name={personal.name}
         emoji={personal.photoBackEmoji}
+        backImage={personal.photoBackImage ? assetUrl(personal.photoBackImage) : undefined}
       />
 
       {/* Contact */}

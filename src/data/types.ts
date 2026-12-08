@@ -156,6 +156,8 @@ export interface ResumeConfig {
     name: string
     photo?: string
     photoBackEmoji?: string
+    /** Image shown on the back of the photo when it flips (takes precedence over photoBackEmoji) */
+    photoBackImage?: string
     title: LocalizedString
     subtitle?: LocalizedString
     location?: string

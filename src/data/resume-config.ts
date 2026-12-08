@@ -11,6 +11,7 @@ export const resumeConfig: ResumeConfig = {
     name: 'Fabien Gautreault',
     photo: '/images/fabien-gautreault.jpg',
     photoBackEmoji: '🧭',
+    photoBackImage: '/images/photo-back.jpg',
     title: {
       en: 'Technical Product Owner (PSPO II) • AI & UX Strategy',
       fr: 'Technical Product Owner (PSPO II) • Stratégie IA & UX',
@@ -21,7 +22,7 @@ export const resumeConfig: ResumeConfig = {
     },
     summary: {
       en: 'Technical Product Owner and lifelong "User Defender", passionate about making complex technology feel invisible and intuitive to people. With a Master\'s degree in Human-Machine Interaction (HMI) and 15+ years across software engineering, UX design and Agile leadership, I bridge deep technical concepts with human empathy. My engineering background lets me speak the language of developers, discuss architectural trade-offs and constructively challenge teams to deliver high-value outcomes, turning high-volume real-time telemetry and AI models into trustworthy workflows that balance user experience, explainability and resource efficiency.',
-      fr: 'Technical Product Owner et « défenseur des utilisateurs » depuis toujours, passionné par l\'idée de rendre la technologie complexe invisible et intuitive. Titulaire d\'un Master en Interaction Homme-Machine (IHM) et fort de plus de 15 ans entre ingénierie logicielle, design UX et leadership Agile, je fais le lien entre concepts techniques pointus et empathie utilisateur. Mon parcours d\'ingénieur me permet de parler le langage des développeurs, de discuter des compromis d\'architecture et de challenger les équipes de façon constructive pour livrer des résultats à forte valeur, en transformant la télémétrie temps réel à haut volume et les modèles d\'IA en workflows fiables, qui équilibrent expérience utilisateur, explicabilité et sobriété des ressources.',
+      fr: 'Technical Product Owner et « défenseur des utilisateurs » depuis toujours, passionné par l\'idée de rendre la technologie complexe invisible et intuitive. Titulaire d\'un Master en Interaction Homme-Machine (IHM) et fort de plus de 15 ans entre ingénierie logicielle, design UX et leadership Agile, je fais le lien entre concepts techniques pointus et empathie utilisateur. Mon parcours d\'ingénieur me permet de parler le langage des développeurs, de discuter des compromis d\'architecture et de challenger les équipes de façon constructive pour livrer des résultats à forte valeur, en transformant la télémétrie temps réel à haut volume et les modèles d\'IA en workflows fiables, qui équilibrent expérience utilisateur, explicabilité et efficacité des ressources.',
     },
     highlights: [
       { value: '15+', label: { en: 'years in tech', fr: 'ans dans la tech' } },
@@ -60,9 +61,9 @@ export const resumeConfig: ResumeConfig = {
       title: { en: 'Product & AI Strategy', fr: 'Stratégie Produit & IA' },
       type: 'badges',
       items: [
-        { name: { en: 'Technical Product Management', fr: 'Technical Product Management' } },
+        { name: { en: 'Technical Product Management', fr: 'Management Technique Produit' } },
         { name: { en: 'Product Discovery', fr: 'Product Discovery' } },
-        { name: { en: 'End-to-End Roadmaps', fr: 'Roadmaps de bout en bout' } },
+        { name: { en: 'End-to-End Roadmaps', fr: 'Roadmaps' } },
         { name: { en: 'Agentic AI Workflows', fr: 'Workflows d\'IA agentique' } },
         { name: { en: 'Predictive AI & Anomaly Detection', fr: 'IA prédictive & détection d\'anomalies' } },
         { name: { en: 'Explainability (XAI)', fr: 'Explicabilité (XAI)' } },
@@ -138,8 +139,8 @@ export const resumeConfig: ResumeConfig = {
           ],
           fr: [
             'Stratégie produit : responsable de la roadmap de bout en bout d\'un produit IA d\'entreprise, en alignant l\'architecture sur la valeur client.',
-            'IA agentique & prédictive : direction d\'une équipe pluridisciplinaire de 10 personnes développant la détection d\'anomalies par ML et des capacités « détecter, décider, agir » qui prévoient des baselines dynamiques en quasi temps réel.',
-            'Observabilité pilotée par l\'UX : conception de l\'expérience APM de nouvelle génération, réduisant la charge cognitive pour atteindre la cause racine en moins d\'étapes et résoudre les incidents plus vite.',
+            'IA agentique & prédictive : pilotage d\'une équipe pluridisciplinaire de 10 personnes pour concevoir des solutions de détection d\'anomalies par Machine Learning et des systèmes autonomes (« détecter, décider, agir ») basés sur des références dynamiques en quasi temps réel.',
+            'Observabilité pilotée par UX : conception d\'une expérience APM nouvelle génération axée sur la réduction de la charge cognitive, accélérant l\'identification des causes racines (root causes) et la résolution des incidents en un minimum d\'étapes.',
             'Design Human-in-the-Loop : plus de 50 sessions de discovery et de prototypage rapide avec experts et clients pour garder des alertes IA transparentes et actionnables.',
             'Tech advocacy : reconnu IBM Rising Champion, Influencer (2025, 2026), partage d\'expertise via conférences, blogs communautaires et vidéos.',
           ],
