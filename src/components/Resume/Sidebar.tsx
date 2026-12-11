@@ -7,6 +7,7 @@ import { detectedAssets } from 'virtual:detected-assets'
 import { SidebarSection } from './SidebarSection'
 import { ContactItem } from './ContactItem'
 import { SkillCategory } from './SkillCategory'
+import { bookshelfLink } from '@/data/bookshelf'
 
 const PHOTO_ANIMATION_DURATION = 0.8
 
@@ -72,11 +73,21 @@ function SidebarPhoto({ photo, name, emoji, backImage }: { photo?: string; name:
   )
 }
 
-function SkillPill({ label }: { label: string }) {
+const PILL_CLASS =
+  'inline-block px-2.5 py-1 rounded-full text-[11px] font-medium leading-tight text-resume-sidebar-text bg-resume-sidebar-text/10 ring-1 ring-resume-sidebar-text/10 hover:bg-resume-accent/25 hover:ring-resume-accent/60 transition-colors'
+
+function SkillPill({ label, href }: { label: string; href?: string }) {
+  if (!href) return <span className={PILL_CLASS}>{label}</span>
   return (
-    <span className="inline-block px-2.5 py-1 rounded-full text-[11px] font-medium leading-tight text-resume-sidebar-text bg-resume-sidebar-text/10 ring-1 ring-resume-sidebar-text/10 hover:bg-resume-accent/25 hover:ring-resume-accent/60 transition-colors">
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${PILL_CLASS} underline decoration-resume-accent/60 underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-resume-accent`}
+    >
       {label}
-    </span>
+      <span aria-hidden="true" className="ml-1 text-resume-accent">↗</span>
+    </a>
   )
 }
 
@@ -115,7 +126,9 @@ export function Sidebar() {
                 <div className="flex flex-wrap gap-1.5">
                   {category.items.map((item, j) => {
                     const name = typeof item.name === 'string' ? item.name : resolve(item.name)
-                    return <SkillPill key={`${name}-${j}`} label={name} />
+                    // Slug from the English name, so both languages link to the same book.
+                    const slugSource = typeof item.name === 'string' ? item.name : (item.name.en ?? name)
+                    return <SkillPill key={`${name}-${j}`} label={name} href={bookshelfLink(slugSource)} />
                   })}
                 </div>
               )}
